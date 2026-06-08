@@ -1,0 +1,187 @@
+.experience {
+  background: var(--bg);
+  position: relative;
+}
+
+.exp-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.exp-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 2px solid var(--border);
+}
+
+.exp-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  margin-left: -2px;
+  padding: 14px 20px;
+  text-align: left;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.exp-tab:hover {
+  background: var(--surface);
+  border-left-color: rgba(124, 92, 252, 0.4);
+}
+
+.exp-tab.active {
+  background: var(--surface);
+  border-left-color: var(--tab-color);
+}
+
+.tab-company {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.exp-tab.active .tab-company {
+  color: var(--tab-color);
+}
+
+.tab-duration {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.exp-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  animation: fadeUp 0.4s ease forwards;
+}
+
+.exp-panel-header {
+  margin-bottom: 28px;
+}
+
+.exp-role {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.exp-at {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.exp-company {
+  font-weight: 800;
+}
+
+.exp-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.exp-duration {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+}
+
+.exp-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 100px;
+  border: 1px solid;
+}
+
+.exp-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.exp-bullet {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  animation: fadeUp 0.4s ease forwards;
+  opacity: 0;
+}
+
+.bullet-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 9px;
+}
+
+.exp-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.exp-chip {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: rgba(var(--c), 0.08);
+  color: var(--c);
+  border: 1px solid color-mix(in srgb, var(--c) 20%, transparent);
+  background-color: color-mix(in srgb, var(--c, #7c5cfc) 10%, transparent);
+  color: var(--c, #7c5cfc);
+  border-color: color-mix(in srgb, var(--c, #7c5cfc) 25%, transparent);
+}
+
+@media (max-width: 700px) {
+  .exp-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .exp-tabs {
+    flex-direction: row;
+    border-left: none;
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto;
+    padding-bottom: 0;
+  }
+
+  .exp-tab {
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    margin-left: 0;
+    margin-bottom: -2px;
+    white-space: nowrap;
+  }
+
+  .exp-tab.active {
+    border-left-color: transparent;
+    border-bottom-color: var(--tab-color);
+  }
+
+  .exp-panel {
+    padding: 24px;
+  }
+}
